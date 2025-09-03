@@ -48,7 +48,7 @@ public class FileParser {
 		bufferedReader.close();
 	}
 	
-	public void filterData(String line) {
+	private void filterData(String line) {
 		String outputFilePath = Main.getOutputDirectory()+Main.getOutputFilePrefix();
 		if(line.matches("0|[-]{0,1}[1-9][0-9]*") & isInteger(line)) {
 			outputFilePath+="integers.txt";

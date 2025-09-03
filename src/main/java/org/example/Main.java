@@ -5,6 +5,7 @@ import java.io.IOException;
 import org.example.exceptions.IncompatibleOptionsInInputException;
 import org.example.exceptions.IncorrectExecutionOptionException;
 import org.example.exceptions.IncorrectOptionsOrderException;
+import org.example.exceptions.NoInputFileException;
 import org.example.parser.FileParser;
 import org.example.statistic.StatisticManager;
 import org.example.validators.InputFilePathValidator;
@@ -29,8 +30,7 @@ public class Main {
 		int index=initOptions(args);
 		
 		if(index==-1) {
-			System.exit(0);
-//			throw new NoInputFileException();
+			throw new NoInputFileException();
 		} else {
 			inputFiles=initFileList(index,args);
 		}
@@ -70,8 +70,10 @@ public class Main {
 				System.exit(0);
 			case "-o":
 			case "--output":
-				OutputDirectoryValidator.correctOutputDirectory(args[++i]);
+				i++;
+				args[i]=OutputDirectoryValidator.correctOutputDirectory(args[i]);
 				if(OutputDirectoryValidator.isOutputDirectoryValid(args[i])) outputDirectory=args[i];
+				break;
 			case "-p":
 			case "--prefix":
 				if(PrefixValidator.isPrefixValid(args[++i]))
